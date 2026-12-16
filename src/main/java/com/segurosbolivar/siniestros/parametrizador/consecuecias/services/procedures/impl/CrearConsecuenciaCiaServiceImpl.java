@@ -24,6 +24,7 @@ DataSource dataSource;
   public CrearConsecuenciaCiaServiceImpl(DataSource dataSource){
       super(dataSource,"PKG_PARAMETROS_SINIESTRO.CREAR_CONSXCIA");
       declareParameter(new SqlParameter("ip_cod_cia", Types.INTEGER));
+      declareParameter(new SqlParameter("ip_codProducto", Types.INTEGER));
       declareParameter(new SqlParameter("ip_cod_cons", Types.INTEGER));
       declareParameter(new SqlParameter("ip_consecuencia", Types.VARCHAR));
       declareParameter(new SqlParameter("ip_idparammae", Types.INTEGER));
@@ -39,6 +40,7 @@ DataSource dataSource;
 
       try {
           in.put("ip_cod_cia", request.getCodCia());
+          in.put("ip_codProducto", request.getCodProd());
           in.put("ip_cod_cons", request.getCodCons());
           in.put("ip_consecuencia", request.getConsecuencia());
           in.put("ip_idparammae", request.getIdParamMae());

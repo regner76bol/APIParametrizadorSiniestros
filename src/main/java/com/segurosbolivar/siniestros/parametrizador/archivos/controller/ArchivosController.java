@@ -105,18 +105,21 @@ public class ArchivosController {
     }
 
     @PostMapping(value = "/parametrizador/archivos/cargar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ResponseBase> CargarArchivo(@RequestParam(value = "file", required = false) MultipartFile file
-            , @RequestParam(value = "codCia", required = false) String codCia
-            , @RequestParam(value = "codSecc", required = false) String codSecc
-            , @RequestParam(value = "codProd", required = false) String codProd
-            , @RequestParam(value = "nombreArchivo", required = false) String nombreArchivo
-            //, @RequestParam(value = "rutaFisica", required = false) String rutaFisica
-            , @RequestParam(value = "tipo", required = false) String tipo
-            , @RequestParam(value = "codAgrupacion", required = false) String codAgrupacion
+    public ResponseEntity<ResponseBase> CargarArchivo(
+            @RequestPart(value = "file", required = false) MultipartFile file,
+            @RequestParam(value = "codCia", required = false) String codCia,
+            @RequestParam(value = "codSecc", required = false) String codSecc,
+            @RequestParam(value = "codProd", required = false) String codProd,
+            @RequestParam(value = "nombreArchivo", required = false) String nombreArchivo,
+            @RequestParam(value = "tipo", required = false) String tipo,
+            @RequestParam(value = "codAgrupacion", required = false) String codAgrupacion
     ) {
         ResponseBase res = new ResponseBase();
         ResponseEntity<ResponseBase> response;
-        System.out.println("hola");
+        System.out.println("=== CargarArchivo endpoint alcanzado ===");
+        System.out.println("file param: " + (file != null ? file.getOriginalFilename() + " (" + file.getSize() + " bytes)" : "NULL"));
+        System.out.println("codCia: " + codCia);
+        System.out.println("tipo: " + tipo);
 
         ArchivosRequest request = new ArchivosRequest();
         request.setCodCia(codCia);

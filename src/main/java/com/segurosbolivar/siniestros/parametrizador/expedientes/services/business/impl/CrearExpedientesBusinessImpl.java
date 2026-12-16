@@ -29,18 +29,21 @@ public class CrearExpedientesBusinessImpl implements ExpedientesBusinessImplInte
             IExpedientesCia.execute(request);
             response.setOp_Resultado(BigDecimal.valueOf(0));
             response.setOp_MSG("Se ha creado satisfactoriamente el Expediente por Compañía");
-            if (response.getOp_ExpxProd().equals(BigDecimal.valueOf(0))) {
-                IExpedientesProd.execute(request);
-                response.setOp_Resultado(BigDecimal.valueOf(0));
-                response.setOp_MSG("Se ha creado satisfactoriamente el Expediente por sección y producto");
-            } else {
-                response.setOp_Resultado(BigDecimal.valueOf(-1));
-                response.setOp_MSG("El Expediente por sección y porducto ya existe");
-            }
+
         } else {
             response.setOp_Resultado(BigDecimal.valueOf(-1));
             response.setOp_MSG("El Expediente por Compañía ya existe");
         }
+
+        if (response.getOp_ExpxProd().equals(BigDecimal.valueOf(0))) {
+            IExpedientesProd.execute(request);
+            response.setOp_Resultado(BigDecimal.valueOf(0));
+            response.setOp_MSG("Se ha creado satisfactoriamente el Expediente por sección y producto");
+        } else {
+            response.setOp_Resultado(BigDecimal.valueOf(-1));
+            response.setOp_MSG("El Expediente por sección y porducto ya existe");
+        }
+
         return response;
     }
 }

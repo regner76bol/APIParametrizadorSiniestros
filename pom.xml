@@ -23,7 +23,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-tomcat</artifactId>
-            <scope>provided</scope>
+            <!--
+                scope "provided" se usa para WAR deployment en Tomcat externo.
+                Para desarrollo local, comentar el scope o usar mvn spring-boot:run -Dspring-boot.run.profiles=local
+                Si la app arranca con WebFlux/Netty en vez de Servlet, este scope es la causa.
+            -->
+            <!-- <scope>provided</scope> -->
         </dependency>
 
         <dependency>
